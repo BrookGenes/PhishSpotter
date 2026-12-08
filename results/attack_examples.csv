@@ -1,0 +1,6 @@
+before,after,rf_prob_before,rf_prob_after
+http://1inkedin.net/wp-content/plugins/nova/login.php,https://inkedin.net/wp-content/plugins/nova/home.php,0.994,0.46
+http://78.28.2.96/account/2c30172fa5,https://78.28.2.96/profile/2c30172fa5,0.997,0.498
+http://google.com@smart.icu/password/index.php?id=fcaa4485a5b1&session=c7da5dfefa64145cc383,https://google.com@smart.icu/key/index.php?id=fcaa4485a5b1&session=c7da5dfefa64145cc383,0.998,0.458
+http://1wl8689b67.rj5nbb.stone.com/~koala/billing.html,https://wlb.rjnbb.stone.com/~koala/pay.html,1.0,0.336
+https://co4av5g1mu.y171zx.easycoast.click/recover/75da6ca9f8,https://coavgmu.yzx.easycoast.click/help/75da6ca9f8,1.0,0.47

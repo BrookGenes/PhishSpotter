@@ -1,0 +1,57 @@
+{
+  "data": {
+    "total": 10000,
+    "train_size": 6918,
+    "test_size": 3082,
+    "train_phish_pct": 20.1,
+    "test_phish_pct": 19.8,
+    "test_safe": 2471,
+    "test_phish": 611,
+    "websites_shared_between_train_and_test": 0
+  },
+  "rule_threshold": 2,
+  "baseline_rule": {
+    "precision": 0.7822,
+    "recall": 0.5172,
+    "f1": 0.6227,
+    "confusion_matrix": [
+      [
+        2383,
+        88
+      ],
+      [
+        295,
+        316
+      ]
+    ]
+  },
+  "random_forest": {
+    "precision": 0.9005,
+    "recall": 0.9624,
+    "f1": 0.9304,
+    "confusion_matrix": [
+      [
+        2406,
+        65
+      ],
+      [
+        23,
+        588
+      ]
+    ]
+  },
+  "top_features": {
+    "num_keywords_path": 0.343,
+    "fake_brand": 0.1,
+    "path_has_script_ext": 0.086,
+    "path_length": 0.068,
+    "num_dots_host": 0.051,
+    "host_length": 0.043,
+    "uses_https": 0.042,
+    "digit_ratio_url": 0.031,
+    "num_subdomains": 0.028,
+    "url_length": 0.028
+  },
+  "num_false_negatives": 23,
+  "num_false_positives": 65
+}

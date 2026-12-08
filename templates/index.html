@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhishSpotter</title>
+<style>
+  :root {
+    --bg: #F1F5F9; --card: #FFFFFF; --ink: #0F172A; --muted: #475569;
+    --teal: #0F766E; --teal-dark: #0B5A54; --red: #B91C1C; --red-bg: #FEE2E2;
+    --green: #166534; --green-bg: #DCFCE7; --amber: #B45309; --line: #E2E8F0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Calibri, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  header { background: var(--teal-dark); color: #fff; padding: 28px 20px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: 38px; letter-spacing: 0.5px; }
+  header p { margin: 0; font-size: 18px; color: #CCFBF1; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 60px; }
+  .card { background: var(--card); border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(15,23,42,.08); margin-bottom: 20px; }
+  label { font-weight: bold; font-size: 18px; }
+  .row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  input[type=text] { flex: 1 1 360px; font-size: 18px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 10px; }
+  input[type=text]:focus { outline: none; border-color: var(--teal); }
+  button { font-size: 17px; padding: 12px 20px; border: 0; border-radius: 10px; cursor: pointer; font-weight: bold; }
+  .primary { background: var(--teal); color: #fff; }
+  .primary:hover { background: var(--teal-dark); }
+  .attack { background: #7C2D12; color: #fff; }
+  .attack:hover { background: #5B1F0D; }
+  .chip { background: #E2E8F0; color: var(--ink); font-size: 15px; padding: 8px 12px; font-weight: normal; }
+  .chip:hover { background: #CBD5E1; }
+  .hint { color: var(--muted); font-size: 15px; margin-top: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 14px; }
+  .model { border: 2px solid var(--line); border-radius: 12px; padding: 14px; }
+  .model h3 { margin: 0 0 4px; font-size: 18px; }
+  .model small { color: var(--muted); }
+  .verdict { display: inline-block; margin: 10px 0 6px; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 17px; }
+  .bad { background: var(--red-bg); color: var(--red); }
+  .good { background: var(--green-bg); color: var(--green); }
+  .bar { height: 12px; background: var(--line); border-radius: 6px; overflow: hidden; }
+  .bar > div { height: 100%; background: var(--teal); }
+  .bar.badbar > div { background: var(--red); }
+  ul { margin: 8px 0 0; padding-left: 22px; line-height: 1.6; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.url { word-break: break-all; font-family: Consolas, monospace; font-size: 13px; }
+  .tag { font-weight: bold; }
+  .tag.bad { color: var(--red); background: none; } .tag.good { color: var(--green); background: none; }
+  .error { color: var(--red); font-weight: bold; margin-top: 10px; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 0 16px 30px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PhishSpotter</h1>
+  <p>Can a computer tell a fake link from a real one?</p>
+</header>
+
+<main>
+  <div class="card">
+    <label for="url">Paste a link to check</label>
+    <div class="row">
+      <input id="url" type="text" placeholder="example: http://paypal.secure-login.sunmoon.xyz/verify/account.php" autocomplete="off">
+      <button class="primary" id="checkBtn">Check link</button>
+    </div>
+    <div class="row">
+      <span class="hint" style="margin:8px 4px 0 0">Try an example:</span>
+      <button class="chip" data-url="https://www.northmusic.net/products/iron-17510">Safe link</button>
+      <button class="chip" data-url="http://paypal.secure-login.sunmoon.xyz/verify/account.php">Obvious fake</button>
+      <button class="chip" data-url="http://1inkedin.net/wp-content/plugins/nova/login.php">Fake to attack</button>
+      <button class="chip" data-url="https://gamesummit.com/blog/2022/04/easy-bright-alpha-coast">Missed fake</button>
+      <button class="chip" data-url="http://koalastudy.edu/signin">False alarm</button>
+    </div>
+    <p class="hint">This tool only reads the text of the link. It never opens the website.</p>
+    <div id="error" class="error hidden"></div>
+  </div>
+
+  <div id="result" class="card hidden">
+    <h2 style="margin-top:0">Results</h2>
+    <div class="grid" id="models"></div>
+    <h3>Why? (clues found in the link)</h3>
+    <ul id="reasons"></ul>
+    <div class="row">
+      <button class="attack" id="attackBtn">Try the attacker's tricks</button>
+    </div>
+    <p class="hint">An attacker can rewrite a fake link to hide the clues. Press the button to see if the checkers still catch it.</p>
+  </div>
+
+  <div id="attackBox" class="card hidden">
+    <h2 style="margin-top:0">What happens when the attacker changes the link?</h2>
+    <table>
+      <thead><tr><th>Step</th><th>Link</th><th>Rule</th><th>Random Forest</th><th>Hardened</th></tr></thead>
+      <tbody id="attackRows"></tbody>
+    </table>
+    <p class="hint">Tricks 1 to 3 = add https, swap scary words for calm words, clean up the website name.
+    "Camouflage" = hide the page under a normal-looking blog path. The hardened model trained on tricks 1 to 3, but never saw camouflage.</p>
+  </div>
+</main>
+
+<footer>School project. Not a real security product. Results can be wrong.</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+async function post(path, url) {
+  const res = await fetch(path, {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({url: url})
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Something went wrong.");
+  return data;
+}
+
+function modelCard(title, sub, phishing, percent, detail) {
+  const card = el("div", "model");
+  card.appendChild(el("h3", "", title));
+  card.appendChild(el("small", "", sub));
+  card.appendChild(document.createElement("br"));
+  card.appendChild(el("span", "verdict " + (phishing ? "bad" : "good"), phishing ? "Looks like PHISHING" : "Looks SAFE"));
+  if (percent !== undefined) {
+    card.appendChild(el("div", "", "Phishing chance: " + percent + "%"));
+    const bar = el("div", "bar" + (phishing ? " badbar" : ""));
+    const fill = document.createElement("div");
+    fill.style.width = percent + "%";
+    bar.appendChild(fill);
+    card.appendChild(bar);
+  } else {
+    card.appendChild(el("div", "", detail));
+  }
+  return card;
+}
+
+function show(data) {
+  $("error").classList.add("hidden");
+  $("result").classList.remove("hidden");
+  $("attackBox").classList.add("hidden");
+  const m = $("models");
+  m.replaceChildren(
+    modelCard("Simple rule", "Baseline: counts red flags", data.rule.phishing, undefined, data.rule.detail),
+    modelCard("Random Forest", "Main model: 200 decision trees", data.rf.phishing, data.rf.probability),
+    modelCard("Hardened Random Forest", "Trained on the attacker's tricks", data.hardened.phishing, data.hardened.probability)
+  );
+  const r = $("reasons");
+  r.replaceChildren();
+  if (data.reasons.length === 0) r.appendChild(el("li", "", "No warning signs found."));
+  data.reasons.forEach(t => r.appendChild(el("li", "", t)));
+}
+
+function verdictCell(phishing, extra) {
+  const td = document.createElement("td");
+  td.appendChild(el("span", "tag " + (phishing ? "bad" : "good"), phishing ? "PHISHING" : "SAFE"));
+  if (extra) td.appendChild(el("div", "", extra));
+  return td;
+}
+
+function attackRow(step, d) {
+  const tr = document.createElement("tr");
+  tr.appendChild(el("td", "", step));
+  tr.appendChild(el("td", "url", d.url));
+  tr.appendChild(verdictCell(d.rule.phishing));
+  tr.appendChild(verdictCell(d.rf.phishing, d.rf.probability + "%"));
+  tr.appendChild(verdictCell(d.hardened.phishing, d.hardened.probability + "%"));
+  return tr;
+}
+
+async function runCheck() {
+  const url = $("url").value.trim();
+  if (!url) return;
+  try { show(await post("/api/check", url)); }
+  catch (e) { $("error").textContent = e.message; $("error").classList.remove("hidden"); }
+}
+
+async function runAttack() {
+  const url = $("url").value.trim();
+  try {
+    const [orig, atk] = await Promise.all([post("/api/check", url), post("/api/attack", url)]);
+    const body = $("attackRows");
+    body.replaceChildren(
+      attackRow("Original link", orig),
+      attackRow("After tricks 1 to 3", atk.tricks_123),
+      attackRow("Plus camouflage", atk.all_four)
+    );
+    $("attackBox").classList.remove("hidden");
+    $("attackBox").scrollIntoView({behavior: "smooth"});
+  } catch (e) { $("error").textContent = e.message; $("error").classList.remove("hidden"); }
+}
+
+$("checkBtn").addEventListener("click", runCheck);
+$("attackBtn").addEventListener("click", runAttack);
+$("url").addEventListener("keydown", (e) => { if (e.key === "Enter") runCheck(); });
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  $("url").value = b.dataset.url; runCheck();
+}));
+</script>
+</body>
+</html>
