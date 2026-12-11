@@ -150,7 +150,7 @@ of one kind of phishing can almost hide that kind completely.
   The tool never visits links, collects no personal data, and is for learning only.
 * **Not a real security product.** Use real tools and think before you click.
 
-## 9. Team contributions
+## 9. Cont
 
 | Contribution |
 |---|---|
@@ -172,7 +172,7 @@ scikit-learn (Pedregosa et al., 2011, *JMLR* 12:2825–2830), pandas, NumPy, mat
 
 *AI tools used*
 * **Claude (Anthropic AI assistant)** helped design the project, wrote the first draft of the code, README,
-  slides and video script. The team ran all the code, checked the numbers, and takes responsibility for
+  slides and video script. Ran all the code, checked the numbers, and takes responsibility for
   every line.
 * **ChatGPT (OpenAI)**: used for help with code and writing.
 * **DeepSeek**: used for help with code and writing.
