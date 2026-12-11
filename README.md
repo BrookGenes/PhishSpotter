@@ -1,16 +1,12 @@
 # PhishSpotter: can a computer tell a fake link from a real one?
 
-A small machine-learning system that reads a web link (URL) and decides if it looks like **phishing**
-(a fake link made to steal passwords or money). It has an **interactive web demo**, a comparison between a
-**simple rule** and a **Random Forest**, and a real **attack-and-defense test**.
+A small machine-learning system that reads a web link and decides if it looks like phishing. It has an interactive web demo, a comparison between a simple rule and a Random Forest, and a real attack-and-defense test.
 
-> Final project, 50 points. Video: `[PASTE VIDEO LINK HERE]`
-
----
+-> Final project Video: `vid`
 
 ## 1. Quick start
 
-You need **Python 3.12** (tested) and about 1 minute.
+Need Python 3.12 (tested) and about 1 minute.
 
 ```bash
 # 1. get the code, then go into the folder
@@ -156,13 +152,11 @@ of one kind of phishing can almost hide that kind completely.
 
 ## 9. Team contributions
 
-*(Edit this table. Every member must be able to explain their own part. Delete extra rows.)*
-
-| Member | Contribution |
+| Contribution |
 |---|---|
-| `[Name 1]` | Problem + threat model, data generator (`make_data.py`), video part 1-2 |
-| `[Name 2]` | Features, baseline, Random Forest, evaluation (`features.py`, `train_eval.py`), video part 3, 5 |
-| `[Name 3]` | Attacks, defense, poisoning, web demo (`attacks.py`, `adversarial_check.py`, `app.py`), video part 4, 6 |
+ Problem + threat model, data generator (`make_data.py`), video part 1-2 |
+ Features, baseline, Random Forest, evaluation (`features.py`, `train_eval.py`), video part 3, 5 |
+ Attacks, defense, poisoning, web demo (`attacks.py`, `adversarial_check.py`, `app.py`), video part 4, 6 |
 
 ## 10. Sources, outside code and AI tools
 
@@ -170,16 +164,18 @@ of one kind of phishing can almost hide that kind completely.
 scikit-learn (Pedregosa et al., 2011, *JMLR* 12:2825–2830), pandas, NumPy, matplotlib, joblib, Flask.
 
 **Ideas cited:**
-* Breiman, L. (2001). Random Forests. *Machine Learning*, 45(1), 5–32.
+* Breiman, L. (2001). Random Forests. Machine Learning, 45(1), 5–32.
 * URL clues for phishing (IP address, '@', long links, brand names in sub-domains) come from common public
-  security advice. `[ADD the 1-2 pages or class notes you really used, for example a CISA or APWG guide]`
+  security advice. CISA, Avoiding Social Engineering and Phishing Attacks: https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks
 * Adversarial training idea: training on attacked examples so a model learns to resist them (general
-  machine-learning practice). `[ADD your course notes or reading if you used one]`
+  machine-learning practice). Goodfellow, I., Shlens, J., & Szegedy, C. (2015). Explaining and Harnessing Adversarial Examples. ICLR 2015. https://arxiv.org/abs/1412.6572
 
-**AI tools used** (`[EDIT so this is 100% true for your team]`):
+*AI tools used*
 * **Claude (Anthropic AI assistant)** helped design the project, wrote the first draft of the code, README,
   slides and video script. The team ran all the code, checked the numbers, and takes responsibility for
   every line.
+* **ChatGPT (OpenAI)**: used for help with code and writing.
+* **DeepSeek**: used for help with code and writing.
 
 **No secrets:** there are no passwords, API keys or tokens in any file, and none were ever committed.
 There is no personal data: every link in the dataset is made up.
