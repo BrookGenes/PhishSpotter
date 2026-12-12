@@ -2,7 +2,7 @@
 
 A small machine-learning system that reads a web link and decides if it looks like phishing. It has an interactive web demo, a comparison between a simple rule and a Random Forest, and a real attack-and-defense test.
 
--> Final project Video: `vid`
+-> Final project Video: `https://youtu.be/eMdPY-U1ZhI?is=xFi6d7gQtObQ3qSr`
 
 ## 1. Quick start
 
